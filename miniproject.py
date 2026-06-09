@@ -50,7 +50,7 @@ def add_order(orders):
     orders.append(new_order)
     print(f"[Thành công]: Đơn hàng {order_id.upper()} đã được tạo thành công")
    
-def update_status_orders (orders):
+def update_status_orders(orders):
     print("--- CẬP NHẬT TRẠNG THÁI THANH TOÁN ---")
     update_id = get_valid_string("Nhập mã đơn hàng cần cập nhật: ")
     
@@ -65,15 +65,14 @@ def update_status_orders (orders):
                 print("[Lỗi]: Đơn hàng này đã được thanh toán trước đó!") 
                 return 
             
-    print(f"[Lỗi]: Không tìm thấy dơn hàng nào có mã {update_id}") 
+    print(f"[Lỗi]: Không tìm thấy đơn hàng nào có mã {update_id}") 
                 
-def calculate_revenue (orders):
+def calculate_revenue(orders):
     total_revenue = sum(order['price'] for order in orders if order['status'] == 'Paid') 
     discount_percent = 5 if total_revenue >= 100000000 else 0 
-    discount_amount = (total_revenue*discount_percent) // 100 
+    discount_amount = (total_revenue * discount_percent) // 100 
     
-    return total_revenue,discount_percent,discount_amount 
-   
+    return total_revenue, discount_percent, discount_amount 
    
 def main():
     orders = [
@@ -91,23 +90,24 @@ def main():
         
         choice = input("Nhập lựa chọn của bạn (1-5): ").strip() 
         
-        if choice == "1":
-            display_orders(orders)
-        elif choice == "2":
-            add_order(orders) 
-        elif choice == "3":
-            update_status_orders(orders) 
-        elif choice == "4":
-            total,percent,amount = calculate_revenue(orders)
-            print("--- BÁO CÁO TÀI CHÍNH DOANH NGHIỆP ---") 
-            print(f"Tổng doanh thu thực tế: {total:,} VND")
-            print(f"Phần trăm chiết khấu: {percent}%")
-            print(f"Số tiền chiết khấu: {amount:,} VND")
-        elif choice == "5":
-            print("Cảm ơn bạn đã sử dụng hệ thống. Chào tạm biệt!")
-            break
-        else:
-            print("Lỗi: Lựa chọn phải là số nguyên. Vui lòng nhập lại.") 
+        match choice:
+            case "1":
+                display_orders(orders)
+            case "2":
+                add_order(orders) 
+            case "3":
+                update_status_orders(orders) 
+            case "4":
+                total, percent, amount = calculate_revenue(orders)
+                print("--- BÁO CÁO TÀI CHÍNH DOANH NGHIỆP ---") 
+                print(f"Tổng doanh thu thực tế: {total:,} VND")
+                print(f"Phần trăm chiết khấu: {percent}%")
+                print(f"Số tiền chiết khấu: {amount:,} VND")
+            case "5":
+                print("Cảm ơn bạn đã sử dụng hệ thống. Chào tạm biệt!")
+                break
+            case _:
+                print("Lỗi: Lựa chọn không hợp lệ. Vui lòng nhập lại.") 
             
 if __name__ == "__main__":
     main()
